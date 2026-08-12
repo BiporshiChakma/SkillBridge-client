@@ -1,11 +1,17 @@
-import  Blog7  from "@/components/blog7";
-import { Feature } from "@/components/layout/Feature";
-import { Hero7 } from "@/components/layout/hero7";
-import { Navbar1 } from "@/components/layout/navbar1";
-import { Services4 } from "@/components/layout/services4";
-import { Teacher } from "@/components/layout/Teacher";
+import  Blog7  from "@/components/layout/blog7";
+import { Feature } from "@/components/layout/modules/homepage/Feature";
+import { Hero7 } from "@/components/layout/modules/homepage/hero7";
+import { Navbar1 } from "@/components/layout/modules/homepage/navbar1";
+import { Services4 } from "@/components/layout/modules/homepage/services4";
+import { Teacher } from "@/components/layout/modules/homepage/Teacher";
+import Getstart from "@/components/layout/modules/homepage/getstart";
+import Footer from "@/components/layout/modules/homepage/footer";
+import {cookies} from "next/headers";
+import { userService } from "@/services/user.service";
 
-export default function Home() {
+export default async function Home() {
+   const { data } = await userService.getSession();
+   
   return (
     <main className="w-full overflow-x-hidden bg-gray-200">
       {/* Hero Section */}
@@ -38,7 +44,9 @@ export default function Home() {
           {/*    Blog Section */}
          <section className="container mx-auto px-4  sm:px-6 lg:px-8  ">
        <Blog7/>
+       <Getstart/>
       </section>
+      <Footer/>
     </main>
   );
 }

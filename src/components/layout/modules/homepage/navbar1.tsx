@@ -25,6 +25,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { userService } from "@/services/user.service";
 
 interface MenuItem {
   title: string;
@@ -141,6 +142,13 @@ const Navbar1 = ({
   },
   className,
 }: Navbar1Props) => {
+
+  // async function getSession(){
+  //   const res = await userService.getSession();
+  //   console.log(res);
+  // }
+  // getSession();
+    
   return (
     <section className={cn("py-4", className)}>
       <div className="container">
@@ -213,11 +221,11 @@ const Navbar1 = ({
                   </Accordion>
 
                   <div className="flex flex-col gap-3">
-                    <Button asChild variant="outline">
-                      <a href={auth.login.url}>{auth.login.title}</a>
+                       <Button asChild variant="outline">
+                      {/* <a href={auth.signup.url}>{auth.login.title}</a> */} login
                     </Button>
                     <Button asChild>
-                      <a href={auth.signup.url}>{auth.signup.title}</a>
+                      {/* <a href={auth.signup.url}>{auth.signup.title}</a> */} reg
                     </Button>
                   </div>
                 </div>
@@ -301,3 +309,4 @@ const SubMenuLink = ({ item }: { item: MenuItem }) => {
 };
 
 export { Navbar1 };
+

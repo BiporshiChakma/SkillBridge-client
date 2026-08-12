@@ -144,6 +144,7 @@ const Blog7 = ({
             </Card>
           ))}
         </div>
+      
       </div>
     </section>
   );
